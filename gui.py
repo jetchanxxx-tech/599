@@ -219,16 +219,12 @@ class MainWindow(QMainWindow):
         if new_msgs > 0:
             self.message_list.scrollToBottom()
 
-        # Send to TTS
+        # Send to TTS: only "危险进攻" with boost+repeat
         if self.config.tts_enabled and self.tts_worker is not None:
             for item in items:
                 text = item.get("msgText", item.get("text", ""))
-                priority = "normal"
-                for kw in self.config.highlight_keywords:
-                    if kw in text:
-                        priority = "high"
-                        break
-                self.tts_worker.speak(text, priority)
+                if "危险进攻" in text:
+                    self.tts_worker.speak(text, "high", boost=True, repeat=2)
 
         self._update_status()
 

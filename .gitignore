@@ -1,0 +1,8 @@
+__pycache__/
+chrome_profile/
+*.log
+page.html
+page.txt
+page_source.html
+screenshot.png
+.claude/
